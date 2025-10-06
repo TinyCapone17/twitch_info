@@ -49,13 +49,32 @@ TOP_STREAMERS_COUNT=50
 
 ## Использование
 
-### Разовый сбор данных
+### 🐳 Docker (Рекомендуется для серверов)
+
+Самый простой способ развертывания:
+
+```bash
+# Клонирование и настройка
+git clone https://github.com/TinyCapone17/twitch_info.git
+cd twitch_info
+cp .env.example .env
+# Отредактируйте .env с вашими API ключами
+
+# Запуск
+docker-compose up -d
+```
+
+📖 **Подробная инструкция**: [DOCKER_DEPLOY.md](DOCKER_DEPLOY.md)
+
+### 💻 Локальный запуск
+
+#### Разовый сбор данных
 
 ```bash
 python twitch_collector.py
 ```
 
-### Автоматический сбор данных
+#### Автоматический сбор данных
 
 Для сбора данных в течение недели запустите планировщик:
 

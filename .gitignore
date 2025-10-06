@@ -65,6 +65,14 @@ stream_analysis.png
 *.jpg
 *.jpeg
 
+# Docker
+.dockerignore
+
+# Data directories (created by Docker)
+data/
+logs/
+results/
+
 # Temporary files
 tmp/
 temp/

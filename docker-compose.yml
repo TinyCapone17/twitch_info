@@ -1,0 +1,46 @@
+version: '3.8'
+
+services:
+  twitch-analyzer:
+    build: .
+    container_name: twitch_stream_analyzer
+    restart: unless-stopped
+    
+    # Переменные окружения из файла
+    env_file:
+      - .env
+    
+    # Монтируем volumes для сохранения данных
+    volumes:
+      - ./data:/app/data        # База данных
+      - ./logs:/app/logs        # Логи
+      - ./results:/app/results  # Результаты анализа
+    
+    # Настройки логирования
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+    
+    # Политика перезапуска при ошибках
+    deploy:
+      restart_policy:
+        condition: on-failure
+        delay: 30s
+        max_attempts: 3
+    
+    # Проверка здоровья контейнера
+    healthcheck:
+      test: ["CMD", "python", "-c", "import sqlite3; conn = sqlite3.connect('/app/data/twitch_streams.db'); conn.close()"]
+      interval: 5m
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+
+# Создаем именованные volumes для постоянного хранения данных
+volumes:
+  twitch_data:
+    driver: local
+  twitch_logs:
+    driver: local
